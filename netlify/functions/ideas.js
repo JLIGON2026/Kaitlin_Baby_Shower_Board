@@ -15,7 +15,11 @@ exports.handler = async (event) => {
     return { statusCode: 200, headers: HEADERS, body: "" };
   }
 
-  const store = getStore(STORE_NAME);
+  const store = getStore({
+  name: STORE_NAME,
+  siteID: process.env.BLOBS_SITE_ID,
+  token: process.env.BLOBS_TOKEN,
+});
 
   try {
     if (event.httpMethod === "GET") {
