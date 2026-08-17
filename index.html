@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Baby Shower Idea Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #FBF0F1;
+    --sage: #C97B88;
+    --sage-dark: #A6566A;
+    --mustard: #E0A83E;
+    --plum: #832F4C;
+    --charcoal: #3A2A2E;
+    --line: #EBD2D6;
+    --card: #FFFAFA;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin:0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: 'Karla', sans-serif;
+    padding-bottom: 60px;
+  }
+  .clothesline{
+    width:100%;
+    display:block;
+    background: linear-gradient(180deg, #F5DDE1 0%, var(--ivory) 100%);
+  }
+  .hero{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 8px;
+    text-align:center;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--plum);
+    margin: 4px 0 6px;
+  }
+  .subtitle{
+    color: #8A6670;
+    font-size: 1rem;
+    margin: 0 0 4px;
+  }
+  .badge{
+    display:inline-block;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    color: var(--sage-dark);
+    background: #F7E1E6;
+    border: 1px solid #EFC4CC;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .container{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 20px 0;
+  }
+
+  .add-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 20px;
+    box-shadow: 0 2px 10px rgba(60,50,30,0.05);
+    margin-bottom: 34px;
+  }
+  .add-card h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    margin: 0 0 14px;
+    color: var(--plum);
+  }
+  .form-row{
+    display:flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap: 5px;
+    flex: 1;
+    min-width: 140px;
+  }
+  label{
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9C7A82;
+  }
+  input[type="text"], select, textarea{
+    font-family: 'Karla', sans-serif;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--charcoal);
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus{
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(124,140,103,0.15);
+  }
+  textarea{
+    resize: vertical;
+    min-height: 46px;
+  }
+  .submit-btn{
+    background: var(--sage);
+    color: #fff;
+    border: none;
+    font-family: 'Karla', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 11px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .submit-btn:hover{ background: var(--sage-dark); }
+  .submit-btn:active{ transform: scale(0.98); }
+  .submit-btn:disabled{ background:#D3B4BA; cursor:not-allowed; }
+
+  .status-msg{
+    font-size: 0.85rem;
+    margin-top: 8px;
+    min-height: 18px;
+  }
+  .status-msg.ok{ color: var(--sage-dark); }
+  .status-msg.err{ color: #A3453A; }
+
+  .board-header{
+    display:flex;
+    align-items:baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .board-header h2{
+    font-family:'Fraunces', serif;
+    color: var(--plum);
+    margin:0;
+    font-size: 1.4rem;
+  }
+  .refresh-btn{
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--sage-dark);
+    font-family:'Karla', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .refresh-btn:hover{ background: #F5E0E4; }
+
+  .board{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .column{
+    background: rgba(255,255,255,0.5);
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 90px;
+  }
+  .column-title{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--plum);
+    margin-bottom: 12px;
+  }
+  .column-count{
+    margin-left:auto;
+    font-size: 0.75rem;
+    color: #A98890;
+    font-weight: 500;
+  }
+  .idea-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 12px 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(60,50,30,0.04);
+  }
+  .idea-text{
+    font-size: 0.92rem;
+    line-height: 1.4;
+    margin: 0 0 8px;
+    word-wrap: break-word;
+  }
+  .idea-meta{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #A98890;
+  }
+  .idea-author{
+    font-style: italic;
+  }
+  .vote-btn{
+    background: #F7E6EA;
+    border: 1px solid var(--line);
+    color: var(--mustard);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    gap: 5px;
+  }
+  .vote-btn:hover{ background: #F0D5DB; }
+  .empty-note{
+    color: #C39CA3;
+    font-size: 0.85rem;
+    font-style: italic;
+    padding: 6px 2px;
+  }
+  .footer-note{
+    max-width: 980px;
+    margin: 30px auto 0;
+    padding: 0 20px;
+    font-size: 0.78rem;
+    color: #A98890;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="clothesline">
+  <svg viewBox="0 0 1000 90" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;">
+    <line x1="0" y1="14" x2="1000" y2="14" stroke="#E3B8BE" stroke-width="2"/>
+    <!-- onesie -->
+    <g transform="translate(60,14)">
+      <path d="M0,0 L26,0 L26,6 L34,14 L34,50 Q34,58 26,58 L8,58 Q0,58 0,50 L0,14 L-8,6 Z" fill="#E0A83E" stroke="#c98f28" stroke-width="1"/>
+      <circle cx="6" cy="24" r="1.6" fill="#c98f28"/>
+      <circle cx="6" cy="32" r="1.6" fill="#c98f28"/>
+    </g>
+    <!-- sock -->
+    <g transform="translate(190,14)">
+      <path d="M4,0 L22,0 L22,26 Q34,28 34,40 Q34,50 22,50 L4,50 Z" fill="#E7A9B3" stroke="#C97B88" stroke-width="1"/>
+    </g>
+    <!-- bib -->
+    <g transform="translate(320,14)">
+      <path d="M13,0 Q0,0 0,14 Q0,26 10,30 Q13,44 26,44 Q39,44 42,30 Q52,26 52,14 Q52,0 39,0 Z" fill="#832F4C" stroke="#6B233B" stroke-width="1"/>
+      <circle cx="26" cy="14" r="5" fill="#FBF0F1"/>
+    </g>
+    <!-- onesie 2 -->
+    <g transform="translate(470,14)">
+      <path d="M0,0 L26,0 L26,6 L34,14 L34,50 Q34,58 26,58 L8,58 Q0,58 0,50 L0,14 L-8,6 Z" fill="#E7A9B3" stroke="#C97B88" stroke-width="1"/>
+      <circle cx="6" cy="24" r="1.6" fill="#C97B88"/>
+      <circle cx="6" cy="32" r="1.6" fill="#C97B88"/>
+    </g>
+    <!-- sock 2 -->
+    <g transform="translate(600,14)">
+      <path d="M4,0 L22,0 L22,26 Q34,28 34,40 Q34,50 22,50 L4,50 Z" fill="#E0A83E" stroke="#c98f28" stroke-width="1"/>
+    </g>
+    <!-- bib 2 -->
+    <g transform="translate(720,14)">
+      <path d="M13,0 Q0,0 0,14 Q0,26 10,30 Q13,44 26,44 Q39,44 42,30 Q52,26 52,14 Q52,0 39,0 Z" fill="#E7A9B3" stroke="#C97B88" stroke-width="1"/>
+      <circle cx="26" cy="14" r="5" fill="#FBF0F1"/>
+    </g>
+    <!-- onesie 3 -->
+    <g transform="translate(860,14)">
+      <path d="M0,0 L26,0 L26,6 L34,14 L34,50 Q34,58 26,58 L8,58 Q0,58 0,50 L0,14 L-8,6 Z" fill="#832F4C" stroke="#6B233B" stroke-width="1"/>
+      <circle cx="6" cy="24" r="1.6" fill="#6B233B"/>
+      <circle cx="6" cy="32" r="1.6" fill="#6B233B"/>
+    </g>
+  </svg>
+
+  <div class="hero">
+    <h1>Baby Shower Idea Board</h1>
+    <p class="subtitle">Drop your ideas below — everyone on the team can see and vote on them.</p>
+    <span class="badge">Shared board · visible to everyone with this link</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="add-card">
+    <h2>Add an idea</h2>
+    <div class="form-row">
+      <div class="field" style="flex: 0 1 160px;">
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="e.g. Priya" maxlength="40">
+      </div>
+      <div class="field" style="flex: 0 1 160px;">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="Theme">🎨 Theme</option>
+          <option value="Games">🎲 Games & activities</option>
+          <option value="Food">🍽️ Food & drinks</option>
+          <option value="Decor">🎈 Decorations</option>
+          <option value="Gifts">🎁 Gift ideas</option>
+          <option value="Logistics">🗓️ Date, time & logistics</option>
+          <option value="Other">💭 Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="idea">Your idea</label>
+        <textarea id="idea" placeholder="e.g. Onesie decorating station with fabric markers"></textarea>
+      </div>
+    </div>
+    <button class="submit-btn" id="submitBtn">Add idea</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+  <div class="board-header">
+    <h2>The board</h2>
+    <button class="refresh-btn" id="refreshBtn">↻ Refresh</button>
+  </div>
+
+  <div class="board" id="board"></div>
+</div>
+
+<div class="footer-note">Ideas and votes are stored on a shared board — anyone with this artifact open can see what's added here.</div>
+
+<script>
+  const CATEGORIES = [
+    { key: "Theme", label: "🎨 Theme" },
+    { key: "Games", label: "🎲 Games & activities" },
+    { key: "Food", label: "🍽️ Food & drinks" },
+    { key: "Decor", label: "🎈 Decorations" },
+    { key: "Gifts", label: "🎁 Gift ideas" },
+    { key: "Logistics", label: "🗓️ Date, time & logistics" },
+    { key: "Other", label: "💭 Other" },
+  ];
+  const FUNCTION_URL = "/.netlify/functions/ideas";
+  let ideas = [];
+  let loaded = false;
+
+  const boardEl = document.getElementById('board');
+  const statusEl = document.getElementById('statusMsg');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function setStatus(msg, isError){
+    statusEl.textContent = msg;
+    statusEl.className = 'status-msg ' + (isError ? 'err' : 'ok');
+    if(msg){
+      setTimeout(() => { statusEl.textContent = ''; }, 3500);
+    }
+  }
+
+  async function fetchIdeas(){
+    try{
+      const res = await fetch(FUNCTION_URL);
+      if(!res.ok) throw new Error('Failed to load');
+      return await res.json();
+    }catch(e){
+      return [];
+    }
+  }
+
+  function render(){
+    boardEl.innerHTML = '';
+    CATEGORIES.forEach(cat => {
+      const col = document.createElement('div');
+      col.className = 'column';
+
+      const items = ideas
+        .filter(i => i.category === cat.key)
+        .sort((a,b) => (b.votes||0) - (a.votes||0));
+
+      const header = document.createElement('div');
+      header.className = 'column-title';
+      header.innerHTML = `<span>${cat.label}</span><span class="column-count">${items.length}</span>`;
+      col.appendChild(header);
+
+      if(items.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'empty-note';
+        empty.textContent = 'No ideas yet — be the first!';
+        col.appendChild(empty);
+      } else {
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'idea-card';
+          const p = document.createElement('p');
+          p.className = 'idea-text';
+          p.textContent = item.text;
+          const meta = document.createElement('div');
+          meta.className = 'idea-meta';
+          const author = document.createElement('span');
+          author.className = 'idea-author';
+          author.textContent = item.name ? '— ' + item.name : '— anonymous';
+          const voteBtn = document.createElement('button');
+          voteBtn.className = 'vote-btn';
+          voteBtn.innerHTML = `♥ <span>${item.votes || 0}</span>`;
+          voteBtn.addEventListener('click', () => vote(item.id));
+          meta.appendChild(author);
+          meta.appendChild(voteBtn);
+          card.appendChild(p);
+          card.appendChild(meta);
+          col.appendChild(card);
+        });
+      }
+      boardEl.appendChild(col);
+    });
+  }
+
+  async function refresh(){
+    ideas = await fetchIdeas();
+    loaded = true;
+    render();
+  }
+
+  async function vote(id){
+    try{
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'vote', id })
+      });
+      if(!res.ok) throw new Error('Vote failed');
+      ideas = await res.json();
+      render();
+    }catch(e){
+      setStatus('Could not save your vote — try again.', true);
+    }
+  }
+
+  async function submitIdea(){
+    const nameEl = document.getElementById('name');
+    const categoryEl = document.getElementById('category');
+    const ideaEl = document.getElementById('idea');
+
+    const text = ideaEl.value.trim();
+    if(!text){
+      setStatus('Write an idea before adding it.', true);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    try{
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'add',
+          name: nameEl.value.trim(),
+          category: categoryEl.value,
+          text: text
+        })
+      });
+      if(!res.ok) throw new Error('Add failed');
+      ideas = await res.json();
+      render();
+      ideaEl.value = '';
+      setStatus('Idea added!', false);
+    }catch(e){
+      setStatus('Something went wrong — please try again.', true);
+    }finally{
+      submitBtn.disabled = false;
+    }
+  }
+
+  submitBtn.addEventListener('click', submitIdea);
+  document.getElementById('refreshBtn').addEventListener('click', refresh);
+  document.getElementById('idea').addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)){
+      submitIdea();
+    }
+  });
+
+  refresh();
+  setInterval(refresh, 8000);
+</script>
+
+</body>
+</html>
